@@ -6,19 +6,6 @@
 
 ---
 
-## Главный результат
-
-| Датасет | Лидер по NDCG@10 | Прирост над сильнейшим бейзлайном |
-|---|---|---|
-| **MovieLens-32M** | `Hybrid (weighted)` — 0.079 | Hybrid > ALS (`+0.0015`, paired-bootstrap 95% CI `[+0.0005, +0.0027]`) |
-| **MTS Kion** | `Hybrid (adaptive learned + demo-pop)` — 0.198 | Hybrid > Popularity (`+0.0145`, CI `[+0.0103, +0.0188]`) |
-
-Сравнение 14 моделей в едином протоколе (time-based split, NDCG@K / Recall@K / MAP@K / Coverage@K) — от тривиальных бейзлайнов (Random, Popularity) до sequential-нейронной архитектуры SASRec.
-
-![cross-dataset](cross_dataset_comparison.png)
-
----
-
 ## Архитектура
 
 **Hybrid (adaptive learned + demo-pop)** — четырёхсигнальная адаптивная схема со взвешиванием по пользователю:
@@ -41,33 +28,12 @@ score(u, i) = α(u) · s_content(u, i) # TF-IDF cosine, sklearn
 
 ---
 
-## Структура репозитория
-
-```
-.
-├── kion_pipeline_v2_4.ipynb # KION pipeline (14 моделей, bootstrap, multi-seed, full-test)
-├── thesis_pipeline_v2_3.ipynb # MovieLens-32M pipeline
-├── recsys_utils.py # Общие утилиты: time-based split, метрики ранжирования
-├── README.md
-├── results/                      # Сохранённые точечные метрики (для reproducibility)
-│   ├── combined_comparison.csv
-│   ├── movielens_results.pkl
-│   ├── kion_full_test.json
-│   ├── movielens_full_test.json
-│   └── multiseed_stability.json
-└── plots/                        # Финальные графики из главы 4
-    ├── kion_comparison_plots.png
-    └── cross_dataset_comparison.png
-```
-
----
-
 ## Датасеты
 ### MovieLens-32M
 - Источник: <https://grouplens.org/datasets/movielens/32m/>
 
 ### MTS Kion
-- Источник: <https://github.com/irsgroup/recsys_course_hse/blob/main/Practice/02_KION_Dataset.ipynb> или Kaggle
+- Источник: <https://github.com/irsafilo/KION_DATASET>
 
 ---
 
